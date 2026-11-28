@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173b64">
+<meta name="description" content="Santo André Alimentos - Abastecimento Mobile A04.2">
+<title>Santo André | Abastecimento Mobile A04.2</title>
+<style>
+:root{--navy:#173b64;--blue:#28618e;--line:#c6d0da;--bg:#f3f5f7;--ink:#17324d;--muted:#62788d;--white:#fff;--warn:#fff3d6;--green:#e7f5eb;--red:#fde9e7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Arial,sans-serif}
+.top{background:var(--navy);color:#fff;padding:15px 16px;box-shadow:0 2px 6px #0002}
+.toprow{max-width:780px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:11px;letter-spacing:1.2px;opacity:.9;font-weight:bold}.logo{border:1px solid #ffffff80;border-radius:5px;padding:7px 9px;font-size:11px;font-weight:bold;letter-spacing:.7px;white-space:nowrap}
+.top h1{font-size:20px;margin:7px 0 3px}.top p{font-size:11px;margin:0;opacity:.85}
+.wrap{max-width:780px;margin:auto;padding:12px}.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:12px;box-shadow:0 1px 2px #0000000b}
+.card h2{font-size:16px;color:var(--navy);margin:0 0 10px}.intro{font-size:12px;color:var(--muted);line-height:1.45;margin:0 0 9px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.btn{border:1px solid #9aabba;border-radius:6px;padding:12px 9px;background:#f5f7f9;color:var(--navy);font-weight:700;font-size:13px;text-align:center;cursor:pointer;min-height:42px}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}.btn.danger{color:#9b2d25;border-color:#d9aaa5;background:#fff7f6}.btn:disabled{opacity:.45}
+.field{margin:9px 0}.field label{display:block;font-size:11px;font-weight:700;color:#38536d;margin-bottom:4px}
+.field input,.field select{width:100%;padding:11px;border:1px solid #aebdca;border-radius:5px;background:#fff;font-size:16px;color:var(--ink);min-height:42px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.preview{width:100%;max-height:240px;object-fit:contain;background:#f3f5f7;border:1px dashed #b7c3cf;border-radius:6px;display:none;margin-top:8px}
+.notice{padding:10px;border-radius:6px;background:var(--warn);font-size:12px;line-height:1.45;color:#654c13;margin:8px 0}
+.notice.good{background:var(--green);color:#245c35}.notice.bad{background:var(--red);color:#8b2e27}
+.status{display:inline-block;padding:5px 8px;border-radius:20px;font-size:10px;font-weight:700;background:#fff0ce;color:#795500}
+.item{border-top:1px solid #e1e7ec;padding:11px 0}.item:first-child{border-top:0}.item strong{display:block;font-size:13px}.item small{display:block;color:var(--muted);margin-top:4px;line-height:1.45}
+.item-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.item-actions .btn{min-height:34px;padding:8px 10px;font-size:11px}
+.empty{color:var(--muted);font-size:12px;padding:10px 0}.foot{text-align:center;color:#73879a;font-size:10px;padding:10px 0 22px}.hidden{display:none!important}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:10px 0}.metric{background:#f4f7fa;border:1px solid #dbe3ea;border-radius:6px;padding:9px;text-align:center}.metric b{display:block;font-size:15px;color:var(--navy)}.metric span{font-size:10px;color:var(--muted)}
+
+.report-filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.report-filters .field{margin:0}
+.report-filters select,.report-filters input{width:100%;padding:10px;border:1px solid #aebdca;border-radius:5px;background:#fff;font-size:15px;min-height:42px;color:var(--ink)}
+.report-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.report-card{background:#f4f7fa;border:1px solid #dbe3ea;border-radius:7px;padding:11px;text-align:left;min-width:0}
+.report-card span{display:block;font-size:10px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.25px}
+.report-card b{display:block;font-size:19px;color:var(--navy);margin-top:5px;overflow-wrap:anywhere}
+.report-card small{display:block;font-size:10px;color:var(--muted);margin-top:3px;line-height:1.35}
+.price-high{background:#fde9e7;border-color:#e6b8b3}
+.price-high b{color:#a12d25}
+.price-low{background:#e7f5eb;border-color:#b8d9c1}
+.price-low b{color:#24683a}
+.price-mid{background:#fff3d6;border-color:#ead49c}
+.price-mid b{color:#795500}
+.price-list{margin-top:8px}
+.price-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 10px;border:1px solid #e1e7ec;border-radius:6px;margin:6px 0;font-size:12px}
+.price-row strong{display:block;font-size:12px}
+.price-row small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.price-value{font-weight:700;white-space:nowrap}
+.report-empty{font-size:12px;color:var(--muted);padding:10px 0}
+@media(max-width:420px){.report-filters{grid-template-columns:1fr 1fr}.report-card b{font-size:17px}}
+
+@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.actions{grid-template-columns:1fr}.top h1{font-size:18px}.wrap{padding:9px}.card{padding:12px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="toprow"><div><div class="brand">SANTO ANDRÉ ALIMENTOS</div><h1>Abastecimento Mobile</h1><p>Controle de abastecimentos · versão A04.2 — recuperação</p></div><div class="logo">SANTO ANDRÉ</div></div></header>
+<main class="wrap">
+<section class="card">
+<h2 id="formTitle">Novo abastecimento</h2>
+<p class="intro">Registre os dados do abastecimento. Você pode fotografar o comprovante, preencher manualmente e salvar no aparelho. Confira os valores antes de gravar.</p>
+<div class="actions"><button class="btn primary" id="cameraBtn">▣ Fotografar cupom</button><button class="btn" id="galleryBtn">▧ Escolher da galeria</button></div>
+<div class="actions"><button class="btn" id="readBtn" disabled>✦ Ler cupom (OCR/QR)</button><button class="btn" id="retryBtn" disabled>Reprocessar leitura</button></div>
+<div id="readStatus" class="notice">A leitura automática exige internet. O cadastro manual e os registros locais podem ser utilizados sem conexão, conforme o suporte do navegador.</div><div id="confidence" class="hidden notice"></div>
+<input id="cameraInput" type="file" accept="image/*" capture="environment" class="hidden"><input id="galleryInput" type="file" accept="image/*" class="hidden">
+<img id="preview" class="preview" alt="Pré-visualização do cupom">
+<div class="field"><label for="posto">Posto / estabelecimento *</label><input id="posto" autocomplete="organization" placeholder="Nome do posto"></div>
+<div class="grid"><div class="field"><label for="cnpj">CNPJ (opcional)</label><input id="cnpj" inputmode="numeric" placeholder="00.000.000/0000-00"></div><div class="field"><label for="data">Data do abastecimento *</label><input id="data" type="date"></div></div>
+<div class="grid"><div class="field"><label for="combustivel">Combustível *</label><select id="combustivel"><option value="">Selecione</option><option>Etanol</option><option>Gasolina comum</option><option>Gasolina aditivada</option><option>Diesel</option><option>Diesel S10</option><option>GNV</option><option>Outro</option></select></div><div class="field"><label for="veiculo">Veículo / placa</label><input id="veiculo" placeholder="Veículo / placa"></div></div>
+<div class="grid"><div class="field"><label for="litros">Litros *</label><input id="litros" type="text" inputmode="decimal" placeholder="0,000"></div><div class="field"><label for="preco">Preço por litro (R$)</label><input id="preco" type="text" inputmode="decimal" placeholder="0,000"></div></div>
+<div class="grid"><div class="field"><label for="total">Valor total (R$) *</label><input id="total" type="text" inputmode="decimal" placeholder="0,00"></div><div class="field"><label for="km">Hodômetro (km)</label><input id="km" type="text" inputmode="numeric" placeholder="Quilometragem"></div></div>
+<div class="grid"><div class="field"><label for="cupom">Número NFC-e / documento</label><input id="cupom" placeholder="Número do documento"></div><div class="field"><label for="serie">Série</label><input id="serie" placeholder="Série"></div></div>
+<div class="field"><label for="chave">Chave de acesso / QR Code</label><input id="chave" inputmode="numeric" placeholder="Chave de acesso (opcional)"></div>
+<div id="mathCheck" class="notice">O total informado no comprovante será preservado. A multiplicação de litros × preço é somente uma conferência.</div>
+<div class="actions"><button class="btn" id="clearBtn">Limpar formulário</button><button class="btn primary" id="saveBtn">Salvar no aparelho</button></div>
+<button class="btn hidden" id="cancelEditBtn" style="width:100%">Cancelar edição</button>
+</section>
+<section class="card">
+<h2>Resumo neste aparelho</h2><div class="metrics"><div class="metric"><b id="count">0</b><span>Registros</span></div><div class="metric"><b id="sumLiters">0,000</b><span>Litros</span></div><div class="metric"><b id="sumTotal">R$ 0,00</b><span>Valor total</span></div></div>
+<div class="actions"><button class="btn primary" id="exportBtn">Exportar backup JSON</button><button class="btn" id="csvBtn">Exportar planilha CSV</button></div>
+<div class="actions"><button class="btn" id="importBtn">Restaurar backup JSON</button><button class="btn" id="refreshBtn">Atualizar lista</button></div>
+<input type="file" id="importFile" accept="application/json,.json" class="hidden">
+<div id="records" class="empty">Carregando registros...</div>
+</section>
+
+<section class="card" id="reportSection">
+  <h2>Relatório gerencial de abastecimentos</h2>
+  <p class="intro">Resumo dos abastecimentos no período selecionado. A comparação de preços considera somente o combustível escolhido e postos com preço por litro informado.</p>
+  <div class="report-filters">
+    <div class="field"><label for="reportStart">Data inicial</label><input id="reportStart" type="date"></div>
+    <div class="field"><label for="reportEnd">Data final</label><input id="reportEnd" type="date"></div>
+    <div class="field"><label for="reportFuel">Tipo de combustível</label><select id="reportFuel"><option value="">Todos os combustíveis</option><option>Etanol</option><option>Gasolina comum</option><option>Gasolina aditivada</option><option>Diesel</option><option>Diesel S10</option><option>GNV</option><option>Outro</option></select></div>
+    <div class="field" style="display:flex;align-items:end"><button class="btn" id="reportClear" style="width:100%">Limpar filtros</button></div>
+  </div>
+  <div class="report-cards">
+    <div class="report-card"><span>Abastecimentos</span><b id="reportCount">0</b><small>Quantidade de registros</small></div>
+    <div class="report-card"><span>Litros abastecidos</span><b id="reportLiters">0,000 L</b><small>Volume no período</small></div>
+    <div class="report-card"><span>Total gasto</span><b id="reportTotal">R$ 0,00</b><small>Valor total informado nos comprovantes</small></div>
+    <div class="report-card"><span>Preço médio por litro</span><b id="reportAvg">R$ 0,000</b><small>Média ponderada: total gasto ÷ litros</small></div>
+    <div class="report-card"><span>KM percorridos</span><b id="reportKm">0 km</b><small id="reportKmNote">Calculado pela diferença entre hodômetros consecutivos</small></div>
+  </div>
+  <h2 style="font-size:14px;margin-top:16px">Comparativo de preços por posto</h2>
+  <div class="intro" id="priceScope">Selecione um combustível para comparar postos de forma equivalente.</div>
+  <div class="report-cards">
+    <div class="report-card price-high"><span>Combustível mais caro</span><b id="reportHighest">—</b><small id="reportHighestName">Aguardando dados</small></div>
+    <div class="report-card price-low"><span>Combustível mais barato</span><b id="reportLowest">—</b><small id="reportLowestName">Aguardando dados</small></div>
+  </div>
+  <div id="reportPriceList" class="price-list"><div class="report-empty">Nenhum preço disponível para comparação.</div></div>
+  <div class="intro">Escala de preços: vermelho = maior preço; amarelo = intermediário; verde = menor preço. A comparação utiliza a média ponderada por litros de cada posto no período filtrado.</div>
+</section>
+
+<section class="card"><h2>Sincronização com CRM</h2><div class="notice">Os registros permanecem salvos localmente e podem ser exportados para transporte/importação. A conexão direta com o CRM depende do endereço/API e das credenciais da integração homologada; não vou simular envio nem marcar registros como sincronizados sem confirmação do CRM.</div><span class="status">Fila local · aguardando integração autenticada</span></section>
+<div class="foot">CRM Santo André · Abastecimento Mobile A04.2 · recuperação funcional local</div>
+</main>
+<script>
+'use strict';
+const DB='sa_abastecimento_mobile_a01', STORE='abastecimentos';
+let currentPhoto=null,lastOcrText='',editingId=null,previewUrl=null;
+const $=id=>document.getElementById(id);
+const fields=['posto','cnpj','data','combustivel','veiculo','litros','preco','total','km','cupom','serie','chave'];
+function openDB(){return new Promise((resolve,reject)=>{if(!('indexedDB'in window)){reject(new Error('Este navegador não oferece IndexedDB.'));return;}const req=indexedDB.open(DB,1);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(STORE))db.createObjectStore(STORE,{keyPath:'id'});};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error||new Error('Falha ao abrir banco local.'));});}
+async function put(record){const db=await openDB();return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(record);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('Gravação cancelada'));});}
+async function all(){const db=await openDB();return new Promise((resolve,reject)=>{const req=db.transaction(STORE).objectStore(STORE).getAll();req.onsuccess=()=>resolve((req.result||[]).sort((a,b)=>(b.created||0)-(a.created||0)));req.onerror=()=>reject(req.error);});}
+async function remove(id){const db=await openDB();return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).delete(id);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});}
+function number(v){if(v===null||v===undefined||v==='')return 0;let s=String(v).trim().replace(/[R$\s]/g,'');if(s.includes(',')&&s.includes('.'))s=s.replace(/\./g,'').replace(',','.');else s=s.replace(',','.');const n=Number(s);return Number.isFinite(n)?n:0;}
+function fmt(n,d=2){return Number(n||0).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function today(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
+function calc(){const l=number($('litros').value),p=number($('preco').value),t=number($('total').value);if(l>0&&p>0){const calcTotal=l*p;$('mathCheck').textContent=`Conferência: ${fmt(l,3)} L × R$ ${fmt(p,3)} = R$ ${fmt(calcTotal)}. Valor total informado: ${t>0?'R$ '+fmt(t):'a preencher'}. O valor fiscal não será substituído pelo cálculo.`;}else{$('mathCheck').textContent='O total informado no comprovante será preservado. A multiplicação de litros × preço é somente uma conferência.';}}
+['litros','preco','total'].forEach(id=>$(id).addEventListener('input',calc));
+function setPhoto(file){if(!file)return;if(!file.type.startsWith('image/')){alert('Selecione uma imagem válida.');return;}currentPhoto=file;if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl=URL.createObjectURL(file);$('preview').src=previewUrl;$('preview').style.display='block';$('readBtn').disabled=false;$('retryBtn').disabled=false;$('readStatus').textContent='Imagem carregada. A leitura automática tentará QR Code e OCR.';$('confidence').classList.add('hidden');}
+$('cameraBtn').onclick=()=>$('cameraInput').click();$('galleryBtn').onclick=()=>$('galleryInput').click();$('cameraInput').onchange=e=>setPhoto(e.target.files[0]);$('galleryInput').onchange=e=>setPhoto(e.target.files[0]);
+function clearForm(){fields.forEach(id=>$(id).value='');$('data').value=today();currentPhoto=null;lastOcrText='';editingId=null;if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl=null;$('preview').removeAttribute('src');$('preview').style.display='none';$('cameraInput').value='';$('galleryInput').value='';$('readBtn').disabled=true;$('retryBtn').disabled=true;$('confidence').classList.add('hidden');$('formTitle').textContent='Novo abastecimento';$('saveBtn').textContent='Salvar no aparelho';$('cancelEditBtn').classList.add('hidden');calc();}
+$('clearBtn').onclick=()=>{if(editingId&&!confirm('Descartar as alterações desta edição?'))return;clearForm();};$('cancelEditBtn').onclick=clearForm;
+function collect(){return {posto:$('posto').value.trim(),cnpj:$('cnpj').value.trim(),data:$('data').value,combustivel:$('combustivel').value,veiculo:$('veiculo').value.trim(),litros:number($('litros').value),preco:number($('preco').value),total:number($('total').value),km:$('km').value.trim()?number($('km').value):null,cupom:$('cupom').value.trim(),serie:$('serie').value.trim(),chave:$('chave').value.trim()};}
+$('saveBtn').onclick=async()=>{const v=collect();if(!v.posto||!v.data||!v.combustivel||v.litros<=0||v.total<=0){alert('Preencha posto, data, combustível, litros e valor total.');return;}if(!currentPhoto&&!editingId&&!confirm('Nenhuma fotografia foi anexada. Deseja salvar mesmo assim?'))return;if(v.preco>0&&Math.abs(v.litros*v.preco-v.total)>0.06&&!confirm('O total difere de litros × preço por litro. Deseja salvar após conferir?'))return;
+try{const existing=editingId?(await all()).find(x=>x.id===editingId):null;const duplicate=(await all()).find(x=>x.id!==editingId&&v.chave&&x.chave===v.chave);if(duplicate&&!confirm('Já existe um registro com esta chave de acesso. Deseja salvar mesmo assim?'))return;
+const rec={...(existing||{}),...v,id:editingId||(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random()),created:existing?.created||Date.now(),updated:Date.now(),ocrText:lastOcrText||existing?.ocrText||'',photo:currentPhoto||existing?.photo||null,status:existing?.status||'PENDENTE_LOCAL'};
+await put(rec);clearForm();await render();alert('Abastecimento salvo neste aparelho.');}catch(e){alert('Falha ao salvar: '+e.message);}};
+async function editRecord(id){const r=(await all()).find(x=>x.id===id);if(!r)return;editingId=id;fields.forEach(k=>$(k).value=r[k]??'');currentPhoto=r.photo||null;if(currentPhoto){if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl=URL.createObjectURL(currentPhoto);$('preview').src=previewUrl;$('preview').style.display='block';$('readBtn').disabled=false;$('retryBtn').disabled=false;}lastOcrText=r.ocrText||'';$('formTitle').textContent='Editar abastecimento';$('saveBtn').textContent='Salvar alterações';$('cancelEditBtn').classList.remove('hidden');calc();window.scrollTo({top:0,behavior:'smooth'});}
+async function render(){try{const rows=await all();$('count').textContent=String(rows.length);$('sumLiters').textContent=fmt(rows.reduce((s,r)=>s+Number(r.litros||0),0),3);$('sumTotal').textContent='R$ '+fmt(rows.reduce((s,r)=>s+Number(r.total||0),0));const root=$('records');root.innerHTML='';if(!rows.length){root.className='empty';root.textContent='Nenhum abastecimento salvo neste aparelho.';refreshReport();return;}root.className='';for(const r of rows){const el=document.createElement('div');el.className='item';const title=document.createElement('strong');title.textContent=`${r.posto||'Posto não informado'} · ${r.data?String(r.data).split('-').reverse().join('/'):'Sem data'}`;const small=document.createElement('small');small.textContent=`${r.combustivel||''} · ${fmt(r.litros,3)} L · R$ ${fmt(r.total)} · ${r.km?fmt(r.km,0)+' km':'KM não informado'} · ${r.veiculo||'Veículo não informado'}`;const badge=document.createElement('span');badge.className='status';badge.textContent=r.status==='SINCRONIZADO'?'Sincronizado':'Pendente local';const acts=document.createElement('div');acts.className='item-actions';const edit=document.createElement('button');edit.className='btn';edit.textContent='Editar';edit.onclick=()=>editRecord(r.id);const del=document.createElement('button');del.className='btn danger';del.textContent='Excluir';del.onclick=async()=>{if(confirm('Excluir definitivamente este abastecimento deste aparelho?')){await remove(r.id);await render();}};acts.append(edit);if(r.photo){const view=document.createElement('button');view.className='btn';view.textContent='Ver cupom';view.onclick=()=>{const u=URL.createObjectURL(r.photo);const w=window.open();if(w){w.document.write(`<title>Comprovante</title><img src="${u}" style="max-width:100%;height:auto">`);w.document.close();}else{URL.revokeObjectURL(u);alert('Permita a abertura de janelas para visualizar o cupom.');}};acts.append(view);}acts.append(del);el.append(title,small,badge,acts);root.append(el);}refreshReport();}catch(e){$('records').textContent='Erro ao carregar banco local: '+e.message;}}
+async function blobData(blob){return new Promise((resolve,reject)=>{const fr=new FileReader();fr.onload=()=>resolve(fr.result);fr.onerror=reject;fr.readAsDataURL(blob);});}
+async function dataBlob(data){const res=await fetch(data);return await res.blob();}
+$('exportBtn').onclick=async()=>{try{const rows=await all(),out=[];for(const r of rows){const x={...r};if(x.photo instanceof Blob)x.photoData=await blobData(x.photo);delete x.photo;out.push(x);}const payload={app:'Santo André Abastecimento Mobile',version:'A04.2',exportedAt:new Date().toISOString(),records:out};download(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),`Santo_Andre_Abastecimentos_${today()}.json`);}catch(e){alert('Não foi possível exportar: '+e.message);}};
+function csvCell(v){return '"'+String(v??'').replace(/"/g,'""')+'"';}
+$('csvBtn').onclick=async()=>{const rows=await all();const cols=['posto','cnpj','data','combustivel','veiculo','litros','preco','total','km','cupom','serie','chave','status'];const labels=['Posto','CNPJ','Data','Combustível','Veículo','Litros','Preço/L','Total R$','Hodômetro KM','Documento','Série','Chave','Status'];const csv='\ufeff'+labels.map(csvCell).join(';')+'\r\n'+rows.map(r=>cols.map(k=>csvCell(r[k])).join(';')).join('\r\n');download(new Blob([csv],{type:'text/csv;charset=utf-8'}),`Santo_Andre_Abastecimentos_${today()}.csv`);};
+function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);}
+$('importBtn').onclick=()=>$('importFile').click();$('refreshBtn').onclick=render;
+$('importFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!Array.isArray(data.records))throw new Error('Arquivo não contém uma lista de registros válida.');if(!confirm(`Restaurar ${data.records.length} registro(s)? Registros com o mesmo ID serão atualizados.`))return;for(const raw of data.records){const r={...raw};if(r.photoData){r.photo=await dataBlob(r.photoData);delete r.photoData;}if(!r.id)r.id=crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random();r.status=r.status||'PENDENTE_LOCAL';await put(r);}await render();alert('Backup restaurado com sucesso.');}catch(err){alert('Falha ao restaurar backup: '+err.message);}finally{e.target.value='';}};
+function norm(s){return(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();}
+function brNumber(s){return number(s);}
+function parseReceipt(text){const raw=(text||'').replace(/\r/g,'\n'),lines=raw.split(/\n+/).map(x=>x.replace(/\s+/g,' ').trim()).filter(Boolean),normalized=lines.map(norm),allText=normalized.join(' '),out={};const ei=normalized.findIndex(x=>/EMISSAO/.test(x));if(ei>=0){const m=lines.slice(ei,ei+2).join(' ').match(/\b(\d{2})[/. -](\d{2})[/. -](20\d{2})\b/);if(m)out.data=`${m[3]}-${m[2]}-${m[1]}`;}
+const ci=normalized.findIndex(x=>/CNPJ/.test(x));const cand=lines.map((line,i)=>({line,i,n:normalized[i]})).filter(o=>/(AUTO\s*POSTO|POSTO\s+|REDE\s+[A-Z])/.test(o.n)&&o.line.length>=7&&o.line.length<=100&&!/(CNPJ|DOCUMENTO|FISCAL|CONSUMIDOR|OPERADOR|PAGAMENTO|AUTORIZACAO)/.test(o.n));if(cand.length){cand.sort((a,b)=>Math.abs(a.i-(ci<0?2:ci))-Math.abs(b.i-(ci<0?2:ci)));out.posto=cand[0].line;}
+if(/\bETANOL\b|\bALCOOL\b/.test(allText))out.combustivel='Etanol';else if(/\bGASOLINA\b/.test(allText))out.combustivel=/ADITIVADA/.test(allText)?'Gasolina aditivada':'Gasolina comum';else if(/\bDIESEL\b/.test(allText))out.combustivel=/S\s*10/.test(allText)?'Diesel S10':'Diesel';else if(/\bGNV\b/.test(allText))out.combustivel='GNV';
+const fi=normalized.findIndex(x=>/\bETANOL\b|\bGASOLINA\b|\bDIESEL\b|\bGNV\b/.test(x));if(fi>=0){for(const line of lines.slice(fi,fi+4)){const vals=[...line.matchAll(/(?<!\d)(\d{1,3}(?:\.\d{3})*(?:[.,]\d{1,3})?)(?!\d)/g)].map(m=>number(m[1]));for(let i=0;i<vals.length-2;i++){const[q,p,v]=vals.slice(i,i+3);if(q>=1&&q<=120&&p>=1&&p<=20&&v>=1&&v<=2500&&Math.abs(q*p-v)<=.08){out.litros=String(q).replace('.',',');out.preco=String(p).replace('.',',');out.total=fmt(v);break;}}if(out.litros)break;}}
+const ti=normalized.findIndex(x=>/VALOR\s+(DOS?\s+)?PRODUTOS|VALOR\s+A\s+PAGAR|VALOR\s+TOTAL|TOTAL\s+A\s+PAGAR/.test(x));if(ti>=0){const m=lines.slice(ti,ti+2).join(' ').match(/(?:R\$\s*)?(\d{1,4}(?:\.\d{3})*[,.]\d{2})/);if(m)out.total=fmt(number(m[1]));}
+const n=raw.match(/NFC-?E\s*(?:n[ºo.]?\s*)?(\d{3,})/i);if(n)out.cupom=n[1];const se=raw.match(/S[EÉ]RIE\s*0?(\d{1,3})/i);if(se)out.serie=se[1];const c=raw.match(/\b(\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2}|\d{14})\b/);if(c)out.cnpj=c[1];return out;}
+async function loadScript(url,name){if(window[name])return;await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=url;s.onload=resolve;s.onerror=()=>reject(new Error('Falha ao carregar '+name+'. Verifique a internet.'));document.head.append(s);});if(!window[name])throw new Error('Biblioteca '+name+' indisponível.');}
+async function readQr(file){try{const b=await createImageBitmap(file);if('BarcodeDetector'in window){const d=new BarcodeDetector({formats:['qr_code']});const codes=await d.detect(b);if(codes[0]?.rawValue){b.close?.();return codes[0].rawValue;}}const c=document.createElement('canvas'),ctx=c.getContext('2d',{willReadFrequently:true}),scale=Math.min(2,1800/Math.max(b.width,b.height));c.width=Math.round(b.width*scale);c.height=Math.round(b.height*scale);ctx.drawImage(b,0,0,c.width,c.height);b.close?.();await loadScript('https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js','jsQR');const d=ctx.getImageData(0,0,c.width,c.height);return jsQR(d.data,d.width,d.height,{inversionAttempts:'attemptBoth'})?.data||'';}catch(e){return '';}}
+async function readOcr(file){if(!navigator.onLine)throw new Error('OCR precisa de internet. O cadastro manual continua disponível.');await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js','Tesseract');$('readStatus').textContent='Reconhecendo texto do comprovante...';const result=await Tesseract.recognize(file,'por+eng',{logger:m=>{if(m.status==='recognizing text')$('readStatus').textContent='OCR em andamento: '+Math.round((m.progress||0)*100)+'%';}});const txt=(result.data.text||'').trim();if(txt.length<10)throw new Error('Texto insuficiente. Tente fotografar o cupom mais próximo e sem sombra.');return txt;}
+function extractKey(q){const m=(q||'').match(/(\d{44})/);return m?m[1]:'';}
+async function runRead(){if(!currentPhoto)return;$('readBtn').disabled=true;try{$('readStatus').textContent='Analisando QR Code...';const qr=await readQr(currentPhoto);if(qr){const key=extractKey(qr);if(key)$('chave').value=key;}$('readStatus').textContent='Executando leitura OCR...';const txt=await readOcr(currentPhoto);lastOcrText=txt;const d=parseReceipt(txt);Object.entries(d).forEach(([k,v])=>{if($(k)&&v!==''&&v!==undefined)$(k).value=v;});$('confidence').classList.remove('hidden');$('confidence').textContent='Sugestões preenchidas pela leitura. Confira todos os campos com o comprovante antes de salvar.';$('readStatus').textContent='Leitura concluída. '+(qr?'QR Code detectado.':'QR Code não identificado.');calc();}catch(e){$('confidence').classList.remove('hidden');$('confidence').textContent=e.message;$('readStatus').textContent='Leitura não concluída.';}finally{$('readBtn').disabled=false;}}
+$('readBtn').onclick=runRead;$('retryBtn').onclick=runRead;
+
+function reportDateMatch(r,start,end){
+  const d=String(r.data||'');
+  return (!start||d>=start)&&(!end||d<=end);
+}
+function renderReport(){
+  const start=$('reportStart').value,end=$('reportEnd').value,fuel=$('reportFuel').value;
+  const rowsCache=window.__saReportRows||[];
+  const rows=rowsCache.filter(r=>reportDateMatch(r,start,end)&&(!fuel||r.combustivel===fuel));
+  const liters=rows.reduce((s,r)=>s+Number(r.litros||0),0);
+  const total=rows.reduce((s,r)=>s+Number(r.total||0),0);
+  $('reportCount').textContent=String(rows.length);
+  $('reportLiters').textContent=fmt(liters,3)+' L';
+  $('reportTotal').textContent='R$ '+fmt(total);
+  $('reportAvg').textContent='R$ '+fmt(liters>0?total/liters:0,3);
+  // KM is derived from consecutive odometer readings, grouped by vehicle/plate.
+  // Include the last reading before the selected start date as the baseline.
+  const dated=rowsCache.filter(r=>r.data&&(!fuel||r.combustivel===fuel)&&Number(r.km)>0)
+    .filter(r=>(!end||String(r.data)<=end))
+    .sort((a,b)=>String(a.data).localeCompare(String(b.data))||Number(a.created||0)-Number(b.created||0));
+  const inPeriodIds=new Set(rows.map(r=>r.id));
+  const lastByVehicle=new Map();let kmTravelled=0,kmPairs=0,kmInvalid=0;
+  for(const r of dated){
+    const vehicle=String(r.veiculo||'Veículo não identificado').trim().toUpperCase();
+    const current=Number(r.km),previous=lastByVehicle.get(vehicle);
+    if(inPeriodIds.has(r.id)&&previous!==undefined){
+      const delta=current-previous;
+      if(delta>=0){kmTravelled+=delta;kmPairs++;}
+      else{kmInvalid++;}
+    }
+    lastByVehicle.set(vehicle,current);
+  }
+  $('reportKm').textContent=fmt(kmTravelled,0)+' km';
+  $('reportKmNote').textContent=kmPairs
+    ? (kmPairs+' intervalo(s) calculado(s) entre hodômetros consecutivos'+(kmInvalid?' · '+kmInvalid+' leitura(s) desconsiderada(s)':''))
+    : 'Sem duas leituras válidas consecutivas para calcular no período';
+  const valid=rows.filter(r=>Number(r.preco||0)>0&&r.posto);
+  const grouped=new Map();
+  for(const r of valid){
+    const key=String(r.posto).trim();
+    if(!grouped.has(key))grouped.set(key,{posto:key,litros:0,valor:0,registros:0});
+    const g=grouped.get(key),l=Number(r.litros||0),p=Number(r.preco||0);
+    g.litros+=l;g.valor+=l*p;g.registros++;
+  }
+  const list=[...grouped.values()].map(g=>({...g,preco:g.litros>0?g.valor/g.litros:0})).filter(g=>g.preco>0).sort((a,b)=>a.preco-b.preco);
+  $('priceScope').textContent=fuel?('Comparação de '+fuel+' no período selecionado.'):'Para comparar postos corretamente, selecione um tipo específico de combustível.';
+  if(!fuel||!list.length){
+    $('reportHighest').textContent='—';$('reportLowest').textContent='—';
+    $('reportHighestName').textContent=!fuel?'Selecione um combustível':'Sem preço por litro informado';
+    $('reportLowestName').textContent=!fuel?'Selecione um combustível':'Sem preço por litro informado';
+    $('reportPriceList').innerHTML='<div class="report-empty">'+(!fuel?'A comparação entre postos fica disponível após selecionar um combustível.':'Não há registros com preço por litro informado para os filtros selecionados.')+'</div>';
+    return;
+  }
+  const low=list[0],high=list[list.length-1];
+  $('reportHighest').textContent='R$ '+fmt(high.preco,3)+'/L';$('reportHighestName').textContent=high.posto;
+  $('reportLowest').textContent='R$ '+fmt(low.preco,3)+'/L';$('reportLowestName').textContent=low.posto;
+  const mid=(low.preco+high.preco)/2;
+  $('reportPriceList').innerHTML='';
+  for(const g of list){
+    let cls='price-mid';
+    if(list.length===1)cls='price-low';
+    else if(Math.abs(g.preco-high.preco)<0.0000001)cls='price-high';
+    else if(Math.abs(g.preco-low.preco)<0.0000001)cls='price-low';
+    const el=document.createElement('div');el.className='price-row '+cls;
+    const left=document.createElement('div'),name=document.createElement('strong'),detail=document.createElement('small'),right=document.createElement('div');
+    name.textContent=g.posto;detail.textContent=g.registros+' abastecimento(s) · '+fmt(g.litros,3)+' L';
+    right.className='price-value';right.textContent='R$ '+fmt(g.preco,3)+'/L';
+    left.append(name,detail);el.append(left,right);$('reportPriceList').append(el);
+  }
+}
+async function refreshReport(){
+  try{window.__saReportRows=await all();renderReport();}
+  catch(e){$('reportPriceList').textContent='Não foi possível calcular o relatório: '+e.message;}
+}
+['reportStart','reportEnd','reportFuel'].forEach(id=>$(id).addEventListener('change',renderReport));
+$('reportClear').onclick=()=>{$('reportStart').value='';$('reportEnd').value='';$('reportFuel').value='';renderReport();};
+
+clearForm();render();refreshReport();
+</script>
+</body>
+</html>
